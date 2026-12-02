@@ -1,0 +1,67 @@
+<Window x:Class="CodexPet.PanelWindow" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+  Title="Momo · Codex 小寵物" Width="880" Height="706" MinWidth="760" MinHeight="620" WindowStyle="None" ResizeMode="CanResizeWithGrip" AllowsTransparency="True" Background="Transparent" Foreground="{StaticResource Ink}" WindowStartupLocation="CenterScreen" FontFamily="Segoe UI, Microsoft JhengHei UI">
+  <Border x:Name="RootSurface" CornerRadius="22" Background="#FBFAF4" BorderBrush="#DDE5D9" BorderThickness="1" Padding="22">
+    <Grid>
+      <Grid.RowDefinitions><RowDefinition Height="64"/><RowDefinition Height="*"/><RowDefinition Height="28"/></Grid.RowDefinitions>
+      <Grid MouseLeftButtonDown="HeaderDrag">
+        <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+        <StackPanel Orientation="Horizontal" VerticalAlignment="Top">
+          <Border Background="#E5EEE1" CornerRadius="13" Width="44" Height="44" Margin="0,0,12,0"><Image x:Name="Logo" Width="40" Height="40"/></Border>
+          <StackPanel><TextBlock Text="MOMO" FontSize="21" FontWeight="Bold"/><TextBlock Text="一隻替你留意 Codex 的小夥伴" FontSize="11" Foreground="{StaticResource Muted}" Margin="0,2,0,0"/></StackPanel>
+        </StackPanel>
+        <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Top">
+          <Button Content="試試通知" Click="DemoClick" Margin="0,0,9,0" ToolTip="只播放示範，不會傳送 Codex 訊息"/>
+          <Button Content="─" Click="MinimizeClick" Background="Transparent" Padding="11,8" ToolTip="縮到工作列"/>
+          <Button Content="×" Click="HideClick" Background="Transparent" Padding="11,8" FontSize="18" ToolTip="收起面板，繼續監看"/>
+        </StackPanel>
+      </Grid>
+      <Grid Grid.Row="1">
+        <Grid.ColumnDefinitions><ColumnDefinition Width="240"/><ColumnDefinition Width="20"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+        <Grid>
+          <Grid.RowDefinitions><RowDefinition Height="28"/><RowDefinition Height="48"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/><RowDefinition Height="27"/><RowDefinition Height="80"/></Grid.RowDefinitions>
+          <DockPanel LastChildFill="True"><Button DockPanel.Dock="Right" Content="↻" Click="RefreshClick" Padding="8,0" Background="Transparent" ToolTip="重新整理"/><StackPanel Orientation="Horizontal"><TextBlock Text="你的聊天" FontWeight="SemiBold" FontSize="13"/><TextBlock x:Name="SearchCount" FontSize="10" Foreground="#84917D" Margin="7,2,0,0"/></StackPanel></DockPanel>
+          <Grid Grid.Row="1" Margin="0,0,0,10">
+            <Border Background="White" BorderBrush="#E0E7DD" BorderThickness="1" CornerRadius="10" IsHitTestVisible="False"/>
+            <TextBox x:Name="SearchBox" Style="{x:Null}" TextChanged="SearchChanged" PreviewMouseLeftButtonDown="SearchMouseDown" PreviewKeyDown="SearchKeyDown"
+              Background="Transparent" BorderThickness="0" Foreground="{StaticResource Ink}" CaretBrush="{StaticResource Ink}" FontFamily="Segoe UI, Microsoft JhengHei UI" FontSize="13"
+              Padding="10,7,32,7" VerticalContentAlignment="Center" Focusable="True" IsReadOnly="False" IsTabStop="True" TabIndex="0" InputMethod.IsInputMethodEnabled="True" MaxLength="256"
+              ToolTip="搜尋聊天名稱或識別碼（Ctrl+F）"/>
+            <TextBlock x:Name="SearchHint" Text="搜尋聊天…" Foreground="#96A097" Margin="11,0,32,0" VerticalAlignment="Center" IsHitTestVisible="False" Focusable="False"/>
+            <Button x:Name="ClearSearchButton" Content="×" Click="ClearSearchClick" Background="Transparent" Padding="8,3" Margin="0,4,4,4" HorizontalAlignment="Right" Visibility="Collapsed" ToolTip="清除搜尋" Focusable="False"/>
+          </Grid>
+          <Grid Grid.Row="2"><ListBox x:Name="ThreadList" SelectionChanged="ThreadChanged"/><TextBlock x:Name="SearchEmptyHint" Text="沒有符合的聊天" FontSize="11" Foreground="#84917D" TextWrapping="Wrap" HorizontalAlignment="Center" VerticalAlignment="Top" Margin="12,20" IsHitTestVisible="False" Visibility="Collapsed"/></Grid>
+          <Border Grid.Row="3" Background="#EEF2E8" BorderBrush="#E0E8DA" BorderThickness="1" CornerRadius="14" Padding="12" Margin="0,8,0,0" MinHeight="92">
+            <StackPanel>
+              <DockPanel LastChildFill="True"><Button DockPanel.Dock="Right" x:Name="UsageRefreshButton" Content="↻" Click="UsageRefreshClick" Padding="7,0" Background="Transparent" ToolTip="重新讀取方案與用量；每分鐘也會自動更新"/><TextBlock x:Name="UsagePlanTitle" Text="正在辨識方案…" FontWeight="SemiBold" FontSize="12" TextTrimming="CharacterEllipsis" VerticalAlignment="Center"/></DockPanel>
+              <StackPanel x:Name="UsageWindows" Margin="0,3,0,0"/>
+              <TextBlock x:Name="UsageNote" Text="正在讀取 Codex 帳戶用量…" FontSize="9" Foreground="#7B8975" TextWrapping="Wrap" Margin="0,7,0,0"/>
+            </StackPanel>
+          </Border>
+          <TextBlock Grid.Row="4" Text="最近通知 · 點擊以切換對象" FontSize="10" Foreground="{StaticResource Muted}" VerticalAlignment="Center"/>
+          <ListBox Grid.Row="5" x:Name="NoticeList" SelectionChanged="NoticeSelected" FontSize="11"/>
+        </Grid>
+        <Grid Grid.Column="2">
+          <Grid.RowDefinitions><RowDefinition Height="112"/><RowDefinition Height="29"/><RowDefinition Height="*"/><RowDefinition Height="24"/><RowDefinition Height="108"/><RowDefinition Height="47"/><RowDefinition Height="62"/></Grid.RowDefinitions>
+          <Border Background="#E9F0E4" CornerRadius="15" Padding="15,12">
+            <Grid><Grid.RowDefinitions><RowDefinition Height="19"/><RowDefinition Height="*"/><RowDefinition Height="18"/><RowDefinition Height="18"/></Grid.RowDefinitions>
+              <DockPanel><TextBlock Text="回覆對象" FontSize="10" Foreground="#70836D"/><TextBlock x:Name="ThreadStatus" HorizontalAlignment="Right" FontSize="10" FontWeight="SemiBold"/></DockPanel>
+              <TextBlock Grid.Row="1" x:Name="RecipientTitle" Text="先選擇一個 Codex 聊天" FontSize="16" FontWeight="SemiBold" TextTrimming="CharacterEllipsis" VerticalAlignment="Center"/>
+              <TextBlock Grid.Row="2" x:Name="RecipientId" Text="每則回覆都會送到此處顯示的聊天" FontSize="10" Foreground="#70836D" TextTrimming="CharacterEllipsis"/>
+              <TextBlock Grid.Row="3" x:Name="WorkspacePath" FontSize="10" Foreground="#84917D" TextTrimming="CharacterEllipsis"/>
+            </Grid>
+          </Border>
+          <DockPanel Grid.Row="1" VerticalAlignment="Center"><TextBlock Text="最新訊息" FontSize="11" FontWeight="SemiBold"/><Button x:Name="OpenButton" Content="在 Codex 開啟 ↗" Click="OpenClick" Background="Transparent" Padding="3,0" FontSize="10" HorizontalAlignment="Right" IsEnabled="False"/></DockPanel>
+          <TextBox Grid.Row="2" x:Name="Transcript" Text="選擇左側聊天，查看 Codex 最近的訊息。" IsReadOnly="True" TextWrapping="Wrap" VerticalScrollBarVisibility="Auto" Background="#F4F4EC" BorderThickness="0" FontSize="12" Padding="13"/>
+          <TextBlock Grid.Row="3" Text="你的回覆 · 每個聊天各自保留草稿" FontSize="10" Foreground="{StaticResource Muted}" VerticalAlignment="Center"/>
+          <TextBox Grid.Row="4" x:Name="Composer" AcceptsReturn="True" TextWrapping="Wrap" VerticalScrollBarVisibility="Auto" MaxLength="24000" TextChanged="DraftChanged" PreviewKeyDown="ComposerKeyDown" IsEnabled="False"/>
+          <Grid Grid.Row="5" Margin="0,8,0,0"><Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+            <StackPanel Orientation="Horizontal" VerticalAlignment="Center"><TextBlock Text="Ctrl + Enter 傳送" FontSize="10" Foreground="{StaticResource Muted}" VerticalAlignment="Center"/><Button Content="複製並開啟" x:Name="CopyButton" Click="CopyOpenClick" Background="Transparent" FontSize="10" Padding="9,6" IsEnabled="False" ToolTip="複製草稿並開啟指定聊天，再於 Codex 貼上傳送"/></StackPanel>
+            <Button Grid.Column="1" x:Name="SendButton" Content="傳送回覆 ↗" Background="#2D6251" Foreground="White" Click="SendClick" IsEnabled="False" Padding="18,8" ToolTip="送到上方選定聊天的 Codex 佇列；工作中會等待目前回合完成"/>
+          </Grid>
+          <ScrollViewer Grid.Row="6" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" Margin="0,6,0,0"><StackPanel><TextBlock x:Name="Feedback" Text="請先選擇回覆對象。" FontSize="11" Foreground="#7B8979" TextWrapping="Wrap"/><Button x:Name="RetryButton" Content="已在 Codex 確認，可重試" Visibility="Collapsed" Click="RetryClick" HorizontalAlignment="Left" FontSize="10" Padding="8,6" Margin="0,5,0,0"/></StackPanel></ScrollViewer>
+        </Grid>
+      </Grid>
+      <DockPanel Grid.Row="2" VerticalAlignment="Bottom"><TextBlock x:Name="ConnectionLabel" Text="● 正在讀取本機 Codex 聊天…" FontSize="10" Foreground="#82917C"/><Button Content="結束小寵物" Click="QuitClick" Background="Transparent" Padding="0" FontSize="10" Foreground="#9C9687" HorizontalAlignment="Right"/></DockPanel>
+    </Grid>
+  </Border>
+</Window>

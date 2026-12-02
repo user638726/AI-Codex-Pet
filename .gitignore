@@ -1,0 +1,6 @@
+src/bin/
+src/obj/
+.work/
+output/
+data/
+*.user

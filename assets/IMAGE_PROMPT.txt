@@ -1,0 +1,11 @@
+Generator: built-in image_gen.imagegen (no API key / no fallback CLI)
+Output: assets/momo-sprites.png
+Sprites: idle (top left), working (top right), completed (bottom left), waiting (bottom right).
+The original generated PNG is preserved; WPF uses CroppedBitmap to select quadrants at runtime.
+
+Use case: stylized-concept
+Asset type: transparent desktop companion sprite sheet for a Windows Codex chat companion prototype.
+Primary request: design one adorable small mint-colored round robot cat named Momo, soft 3D clay toy illustration, cream face panel with two simple dark oval LED eyes, tiny peach cheeks, little cat ears, stubby limbs, tiny orange neck scarf. Friendly and calm, clear silhouette at 160 pixels.
+Composition: a square transparent 1024x1024 sprite sheet with exactly four equal 512x512 cells in a 2 by 2 grid. One full-body pose centered inside each cell, consistent character and consistent scale, no overlap between cells. Entire character contained within the central 80 percent of each cell, generous transparent padding. Top left: idle sitting, smiling, paws down. Top right: working, concentrating while holding a tiny dark laptop. Bottom left: finished, happy with both paws raised and two small golden sparkles. Bottom right: waiting for reply, gently waving one paw with curious eyes.
+Style: polished soft clay 3D, matte pastel mint and warm ivory, delicate shading attached only to the character.
+Constraints: actual transparent alpha background in every cell, no floor, no cast shadow outside the character, no text, no letters, no borders, no logos, no watermark. Each sprite complete and isolated.
